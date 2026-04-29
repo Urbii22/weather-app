@@ -1,7 +1,12 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type UserConfig } from 'vite';
+import type { InlineConfig } from 'vitest/node';
 
-const config = {
+type AppConfig = UserConfig & {
+  test: InlineConfig;
+};
+
+const config: AppConfig = {
   plugins: [react()],
   test: {
     environment: 'jsdom',
@@ -10,4 +15,4 @@ const config = {
   }
 };
 
-export default defineConfig(config as any);
+export default defineConfig(config);
