@@ -23,10 +23,6 @@ export function SearchBar({ onSelectCity }: SearchBarProps) {
 
     const cities = await searchCities(normalizedQuery);
     setResults(cities);
-
-    if (cities[0]) {
-      onSelectCity(cities[0]);
-    }
   }
 
   return (
