@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 
 import type { City, WeatherSnapshot } from '../domain/types';
+import { CurrentWeatherHero } from '../features/current/CurrentWeatherHero';
 import { SearchBar } from '../features/search/SearchBar';
 import { getLastCity, saveLastCity } from '../lib/storage';
 import { getWeatherSnapshot } from '../services/weather';
+import './App.css';
 
 type AppStatus = 'loading' | 'ready' | 'error';
 
@@ -48,9 +50,15 @@ export default function App() {
   }, [selectedCity]);
 
   return (
-    <main>
-      <SearchBar onSelectCity={setSelectedCity} />
-      {status === 'ready' && snapshot ? <p>{snapshot.city.name}</p> : null}
+    <main className="app-shell">
+      <div className="app-shell__inner">
+        <section className="app-panel">
+          <SearchBar onSelectCity={setSelectedCity} />
+        </section>
+        {status === 'ready' && snapshot ? (
+          <CurrentWeatherHero cityName={snapshot.city.name} current={snapshot.current} />
+        ) : null}
+      </div>
       {status === 'loading' ? <p>Cargando tiempo...</p> : null}
       {status === 'error' ? <p>No se ha podido cargar el tiempo.</p> : null}
     </main>
