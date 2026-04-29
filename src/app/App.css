@@ -116,6 +116,90 @@ body {
   margin: 0;
 }
 
+.hourly {
+  padding: 1.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.14), transparent 30%),
+    linear-gradient(160deg, rgba(13, 30, 49, 0.92), rgba(19, 44, 69, 0.82));
+  box-shadow: var(--shadow-soft);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
+.hourly-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(150px, 1fr);
+  gap: 0.9rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.hour-card {
+  min-height: 170px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(14px);
+}
+
+.hour-card p,
+.hour-card strong {
+  display: block;
+  margin: 0;
+}
+
+.hour-card__time {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hour-card__temperature {
+  margin-top: 0.9rem;
+  font-size: 2.15rem;
+  line-height: 1;
+}
+
+.hour-card__feels-like,
+.hour-card__precipitation,
+.hour-card__condition {
+  margin-top: 0.55rem;
+  color: var(--text-muted);
+}
+
+.hour-card__condition {
+  color: var(--text-main);
+}
+
+@media (max-width: 767px) {
+  .hourly {
+    padding: 1.25rem;
+  }
+
+  .hourly-strip {
+    grid-auto-columns: minmax(140px, 78%);
+  }
+}
+
 @media (min-width: 768px) {
   .app-shell {
     padding: 3rem 2rem 4rem;
@@ -126,7 +210,8 @@ body {
   }
 
   .hero,
-  .app-panel {
+  .app-panel,
+  .hourly {
     padding: 2rem;
   }
 }
