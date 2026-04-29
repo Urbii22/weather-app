@@ -5,15 +5,21 @@ import { LAST_CITY_STORAGE_KEY } from '../lib/storage';
 import App from './App';
 
 describe('App', () => {
+  function renderApp() {
+    const fetchMock = mockJsonFetchResponse(forecastApiResponseFixture);
+
+    render(<App />);
+
+    return fetchMock;
+  }
+
   beforeEach(() => {
     localStorage.clear();
     resetFetchMock();
   });
 
   it('renders a weather app landmark and default loading copy', async () => {
-    mockJsonFetchResponse(forecastApiResponseFixture);
-
-    render(<App />);
+    renderApp();
 
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByText(/cargando tiempo/i)).toBeInTheDocument();
@@ -21,15 +27,14 @@ describe('App', () => {
   });
 
   it('loads Burgos by default on first visit', async () => {
-    mockJsonFetchResponse(forecastApiResponseFixture);
-
-    render(<App />);
+    const fetchMock = renderApp();
 
     expect(await screen.findByText(/Burgos/i)).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('latitude=42.3439'));
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('longitude=-3.6969'));
   });
 
   it('restores the last saved city on later visits', async () => {
-    mockJsonFetchResponse(forecastApiResponseFixture);
     localStorage.setItem(
       LAST_CITY_STORAGE_KEY,
       JSON.stringify({
@@ -40,8 +45,10 @@ describe('App', () => {
       })
     );
 
-    render(<App />);
+    const fetchMock = renderApp();
 
     expect(await screen.findByText(/Madrid/i)).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('latitude=40.4168'));
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('longitude=-3.7038'));
   });
 });

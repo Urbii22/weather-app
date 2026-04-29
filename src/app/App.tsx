@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 
-import type { AppStatus, City, WeatherSnapshot } from '../domain/types';
+import type { City, WeatherSnapshot } from '../domain/types';
 import { getLastCity, saveLastCity } from '../lib/storage';
 import { getWeatherSnapshot } from '../services/weather';
+
+type AppStatus = 'loading' | 'ready' | 'error';
 
 const DEFAULT_CITY: City = {
   name: 'Burgos',
