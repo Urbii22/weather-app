@@ -1,7 +1,54 @@
+import { useEffect, useState } from 'react';
+
+import type { AppStatus, City, WeatherSnapshot } from '../domain/types';
+import { getLastCity, saveLastCity } from '../lib/storage';
+import { getWeatherSnapshot } from '../services/weather';
+
+const DEFAULT_CITY: City = {
+  name: 'Burgos',
+  latitude: 42.3439,
+  longitude: -3.6969,
+  country: 'Spain'
+};
+
 export default function App() {
+  const [selectedCity] = useState<City>(() => getLastCity() ?? DEFAULT_CITY);
+  const [status, setStatus] = useState<AppStatus>('loading');
+  const [snapshot, setSnapshot] = useState<WeatherSnapshot | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    setStatus('loading');
+
+    getWeatherSnapshot(selectedCity)
+      .then((data) => {
+        if (cancelled) {
+          return;
+        }
+
+        setSnapshot(data);
+        setStatus('ready');
+        saveLastCity(selectedCity);
+      })
+      .catch(() => {
+        if (cancelled) {
+          return;
+        }
+
+        setStatus('error');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCity]);
+
   return (
     <main>
-      <p>Cargando tiempo...</p>
+      {status === 'ready' && snapshot ? <p>{snapshot.city.name}</p> : null}
+      {status === 'loading' ? <p>Cargando tiempo...</p> : null}
+      {status === 'error' ? <p>No se ha podido cargar el tiempo.</p> : null}
     </main>
   );
 }

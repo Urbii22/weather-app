@@ -5,6 +5,8 @@ export type City = {
   country: string;
 };
 
+export type AppStatus = 'loading' | 'ready' | 'error';
+
 export type CurrentWeather = {
   temperature: number;
   feelsLike: number;
