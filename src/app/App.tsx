@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import type { City, WeatherSnapshot } from '../domain/types';
+import { SearchBar } from '../features/search/SearchBar';
 import { getLastCity, saveLastCity } from '../lib/storage';
 import { getWeatherSnapshot } from '../services/weather';
 
@@ -14,7 +15,7 @@ const DEFAULT_CITY: City = {
 };
 
 export default function App() {
-  const [selectedCity] = useState<City>(() => getLastCity() ?? DEFAULT_CITY);
+  const [selectedCity, setSelectedCity] = useState<City>(() => getLastCity() ?? DEFAULT_CITY);
   const [status, setStatus] = useState<AppStatus>('loading');
   const [snapshot, setSnapshot] = useState<WeatherSnapshot | null>(null);
 
@@ -48,6 +49,7 @@ export default function App() {
 
   return (
     <main>
+      <SearchBar onSelectCity={setSelectedCity} />
       {status === 'ready' && snapshot ? <p>{snapshot.city.name}</p> : null}
       {status === 'loading' ? <p>Cargando tiempo...</p> : null}
       {status === 'error' ? <p>No se ha podido cargar el tiempo.</p> : null}
