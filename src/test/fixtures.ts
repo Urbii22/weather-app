@@ -1,4 +1,4 @@
-import type { City, CurrentWeather } from '../app/types';
+import type { City, CurrentWeather } from '../domain/types';
 
 export const cityFixture: City = {
   name: 'Burgos',
