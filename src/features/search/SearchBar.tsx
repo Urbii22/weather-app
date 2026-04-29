@@ -26,27 +26,31 @@ export function SearchBar({ onSelectCity }: SearchBarProps) {
   }
 
   return (
-    <>
-      <form onSubmit={handleSubmit} aria-label="Buscar ciudad">
+    <div className="search">
+      <form className="search__form" onSubmit={handleSubmit} aria-label="Buscar ciudad">
         <input
+          className="search__input"
           aria-label="Buscar ciudad"
           role="searchbox"
+          placeholder="Ejemplo: Madrid"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <button type="submit">Buscar</button>
+        <button className="search__button" type="submit">
+          Buscar
+        </button>
       </form>
       {results.length > 0 ? (
-        <ul aria-label="Resultados de busqueda">
+        <ul className="search__results" aria-label="Resultados de busqueda">
           {results.map((city) => (
             <li key={`${city.name}-${city.latitude}-${city.longitude}`}>
-              <button type="button" onClick={() => onSelectCity(city)}>
+              <button className="search__result-button" type="button" onClick={() => onSelectCity(city)}>
                 {city.name}, {city.country}
               </button>
             </li>
           ))}
         </ul>
       ) : null}
-    </>
+    </div>
   );
 }

@@ -49,6 +49,7 @@ export const forecastApiResponseFixture = {
     temperature_2m: [13.2, 12.8],
     apparent_temperature: [12.4, 11.9],
     precipitation_probability: [10, 20],
+    precipitation: [0.4, 0.7],
     weather_code: [3, 2]
   },
   daily: {
@@ -56,6 +57,7 @@ export const forecastApiResponseFixture = {
     weather_code: [3, 61],
     temperature_2m_max: [15.1, 16.4],
     temperature_2m_min: [8.2, 9.1],
-    precipitation_probability_max: [10, 60]
+    precipitation_probability_max: [10, 60],
+    precipitation_sum: [1.2, 6.5]
   }
 };

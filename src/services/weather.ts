@@ -20,6 +20,7 @@ type ForecastPayload = {
     temperature_2m: number[];
     apparent_temperature: number[];
     precipitation_probability: number[];
+    precipitation: number[];
     weather_code: number[];
   };
   daily: {
@@ -28,6 +29,7 @@ type ForecastPayload = {
     temperature_2m_max: number[];
     temperature_2m_min: number[];
     precipitation_probability_max: number[];
+    precipitation_sum: number[];
   };
 };
 
@@ -41,6 +43,7 @@ function mapHourlyForecast(data: ForecastPayload['hourly']): HourlyWeather[] {
     temperature: data.temperature_2m[index],
     feelsLike: data.apparent_temperature[index],
     precipitationChance: data.precipitation_probability[index],
+    precipitationAmount: data.precipitation[index],
     conditionCode: data.weather_code[index],
     conditionLabel: getConditionLabel(data.weather_code[index])
   }));
@@ -52,6 +55,7 @@ function mapDailyForecast(data: ForecastPayload['daily']): DailyWeather[] {
     high: data.temperature_2m_max[index],
     low: data.temperature_2m_min[index],
     precipitationChance: data.precipitation_probability_max[index],
+    precipitationAmount: data.precipitation_sum[index],
     conditionCode: data.weather_code[index],
     conditionLabel: getConditionLabel(data.weather_code[index])
   }));
@@ -86,8 +90,9 @@ export async function getWeatherSnapshot(city: City): Promise<WeatherSnapshot> {
     longitude: String(city.longitude),
     current:
       'temperature_2m,weather_code,apparent_temperature,wind_speed_10m,precipitation_probability',
-    hourly: 'temperature_2m,apparent_temperature,precipitation_probability,weather_code',
-    daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+    hourly: 'temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code',
+    daily:
+      'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum',
     timezone: 'auto',
     forecast_days: '7'
   });

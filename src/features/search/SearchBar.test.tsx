@@ -56,7 +56,7 @@ describe('SearchBar', () => {
     await user.click(screen.getByRole('button', { name: /buscar/i }));
 
     expect(await screen.findByRole('button', { name: /Madrid, Spain/i })).toBeInTheDocument();
-    expect(screen.getByText(/Burgos/i)).toBeInTheDocument();
+    expect(screen.getByText(/^Burgos$/i)).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('name=Madrid'));
 
     await user.click(screen.getByRole('button', { name: /Madrid, Spain/i }));

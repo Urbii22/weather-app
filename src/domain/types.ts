@@ -20,6 +20,7 @@ export type HourlyWeather = {
   temperature: number;
   feelsLike: number;
   precipitationChance: number;
+  precipitationAmount: number;
   conditionLabel: string;
   conditionCode: number;
 };
@@ -29,6 +30,7 @@ export type DailyWeather = {
   high: number;
   low: number;
   precipitationChance: number;
+  precipitationAmount: number;
   conditionLabel: string;
   conditionCode: number;
 };

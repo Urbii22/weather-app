@@ -23,13 +23,13 @@ describe('App', () => {
 
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByText(/cargando tiempo/i)).toBeInTheDocument();
-    expect(await screen.findByText(/Burgos/i)).toBeInTheDocument();
+    expect(await screen.findByText(/^Burgos$/i)).toBeInTheDocument();
   });
 
   it('loads Burgos by default on first visit', async () => {
     const fetchMock = renderApp();
 
-    expect(await screen.findByText(/Burgos/i)).toBeInTheDocument();
+    expect(await screen.findByText(/^Burgos$/i)).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('latitude=42.3439'));
     expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('longitude=-3.6969'));
   });
@@ -47,7 +47,7 @@ describe('App', () => {
 
     const fetchMock = renderApp();
 
-    expect(await screen.findByText(/Madrid/i)).toBeInTheDocument();
+    expect(await screen.findByText(/^Madrid$/i)).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('latitude=40.4168'));
     expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('longitude=-3.7038'));
   });

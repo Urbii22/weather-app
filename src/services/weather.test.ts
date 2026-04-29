@@ -22,6 +22,7 @@ describe('getWeatherSnapshot', () => {
       temperature: 13.2,
       feelsLike: 12.4,
       precipitationChance: 10,
+      precipitationAmount: 0.4,
       conditionCode: 3,
       conditionLabel: 'Cubierto'
     });
@@ -30,6 +31,7 @@ describe('getWeatherSnapshot', () => {
       high: 15.1,
       low: 8.2,
       precipitationChance: 10,
+      precipitationAmount: 1.2,
       conditionCode: 3,
       conditionLabel: 'Cubierto'
     });
