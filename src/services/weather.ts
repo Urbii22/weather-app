@@ -13,6 +13,7 @@ type ForecastPayload = {
     apparent_temperature: number;
     weather_code: number;
     wind_speed_10m: number;
+    precipitation_probability: number;
   };
   hourly: {
     time: string[];
@@ -69,7 +70,7 @@ function mapForecastPayload(city: City, data: ForecastPayload): WeatherSnapshot 
       conditionLabel: getConditionLabel(data.current.weather_code),
       high: daily[0]?.high ?? data.current.temperature_2m,
       low: daily[0]?.low ?? data.current.temperature_2m,
-      precipitationChance: daily[0]?.precipitationChance ?? hourly[0]?.precipitationChance ?? 0
+      precipitationChance: data.current.precipitation_probability
     },
     hourly,
     daily,
@@ -83,7 +84,8 @@ export async function getWeatherSnapshot(city: City): Promise<WeatherSnapshot> {
   const params = new URLSearchParams({
     latitude: String(city.latitude),
     longitude: String(city.longitude),
-    current: 'temperature_2m,weather_code,apparent_temperature,wind_speed_10m',
+    current:
+      'temperature_2m,weather_code,apparent_temperature,wind_speed_10m,precipitation_probability',
     hourly: 'temperature_2m,apparent_temperature,precipitation_probability,weather_code',
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
     timezone: 'auto',

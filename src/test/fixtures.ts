@@ -25,6 +25,13 @@ export const geocodingApiResponseFixture = {
       latitude: 42.3439,
       longitude: -3.6969,
       country: 'Spain'
+    },
+    {
+      id: 6296341,
+      name: 'Burgos Airport',
+      latitude: 42.3576,
+      longitude: -3.6208,
+      country: 'Spain'
     }
   ]
 };
@@ -34,7 +41,8 @@ export const forecastApiResponseFixture = {
     temperature_2m: 13.2,
     apparent_temperature: 12.4,
     weather_code: 3,
-    wind_speed_10m: 18.6
+    wind_speed_10m: 18.6,
+    precipitation_probability: 35
   },
   hourly: {
     time: ['2026-04-29T15:00', '2026-04-29T16:00'],
