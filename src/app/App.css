@@ -41,6 +41,41 @@ body {
   gap: 1rem;
 }
 
+.tabs-panel {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.tab-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+}
+
+.tab-chip.is-active {
+  border-color: #9ec9ff;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tab-content {
+  min-height: 300px;
+}
+
 .app-panel,
 .hero,
 .hourly,
@@ -69,6 +104,12 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-weight: 700;
+}
+
+.weather-icon {
+  display: inline-block;
+  width: 1.2em;
+  text-align: center;
 }
 
 .app-panel__heading h1 {
@@ -243,49 +284,57 @@ body {
   background: var(--surface);
 }
 
-.hourly-grid {
+.hourly-head {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.hour-card {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 0.75rem;
-  background: var(--surface-soft);
-  min-width: 0;
-}
-
-.hour-card p,
-.hour-card strong {
-  margin: 0;
-  display: block;
-}
-
-.hour-card__time {
+  grid-template-columns: 0.7fr 0.65fr 0.9fr 1.25fr 1.5fr;
+  gap: 0.5rem;
+  padding: 0 0.65rem 0.45rem;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
+  font-weight: 700;
 }
 
-.hour-card__temperature {
-  margin-top: 0.55rem;
-  font-size: 1.55rem;
+.hourly-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.hour-row {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  padding: 0.6rem 0.65rem;
+  display: grid;
+  grid-template-columns: 0.7fr 0.65fr 0.9fr 1.25fr 1.5fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.hour-row p,
+.hour-row strong {
+  margin: 0;
+}
+
+.hour-row__time {
+  font-weight: 700;
+  color: #214160;
+}
+
+.hour-row__temp {
+  font-size: 1.08rem;
   line-height: 1;
 }
 
-.hour-card__feels-like,
-.hour-card__precipitation,
-.hour-card__condition {
-  margin-top: 0.42rem;
-  font-size: 0.95rem;
+.hour-row__feels,
+.hour-row__rain {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-.hour-card__feels-like,
-.hour-card__precipitation {
-  color: var(--muted);
+.hour-row__condition {
+  font-size: 0.92rem;
 }
 
 .daily-list {
@@ -298,6 +347,12 @@ body {
   gap: 0.75rem;
 }
 
+.charts-intro {
+  margin: -0.25rem 0 0.2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 .chart-card {
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -305,9 +360,34 @@ body {
   background: var(--surface-soft);
 }
 
+.chart-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
 .chart-card h3 {
-  margin: 0 0 0.55rem;
+  margin: 0;
   font-size: 0.95rem;
+}
+
+.chart-card__help {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.chart-badge {
+  border: 1px solid #b9d5f5;
+  background: #eef6ff;
+  color: #1f578f;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .chart-svg {
@@ -349,7 +429,7 @@ body {
 }
 
 .chart-legend {
-  margin-top: 0.35rem;
+  margin-top: 0.45rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem 1rem;
@@ -391,6 +471,7 @@ body {
   font-size: 0.72rem;
   color: var(--muted);
   text-align: center;
+  font-weight: 600;
 }
 
 .rain-bars {
@@ -512,6 +593,20 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 
+  .hourly-head {
+    display: none;
+  }
+
+  .hour-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem 0.6rem;
+  }
+
+  .hour-row__condition,
+  .hour-row__rain {
+    grid-column: 1 / -1;
+  }
+
   .day-row__condition {
     grid-column: 1 / -1;
   }
@@ -524,10 +619,6 @@ body {
 @media (min-width: 768px) {
   .app-shell {
     padding: 1.6rem;
-  }
-
-  .hourly-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero,

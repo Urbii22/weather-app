@@ -1,4 +1,4 @@
-import type { DailyWeather, HourlyWeather } from '../../domain/types';
+﻿import type { DailyWeather, HourlyWeather } from '../../domain/types';
 import { formatDayLabel, formatHourLabel } from '../../lib/formatters';
 
 type WeatherChartsProps = {
@@ -23,7 +23,8 @@ function buildLinePointsFromDomain(values: number[], width: number, height: numb
 }
 
 export function WeatherCharts({ hourly, daily }: WeatherChartsProps) {
-  const hourlySlice = hourly.slice(0, 12);
+  const now = Date.now();
+  const hourlySlice = hourly.filter((item) => new Date(item.time).getTime() >= now).slice(0, 5);
   const dailySlice = daily.slice(0, 6);
   const hourlyTemps = hourlySlice.map((item) => item.temperature);
   const hourlyFeelsLike = hourlySlice.map((item) => item.feelsLike);
@@ -32,20 +33,34 @@ export function WeatherCharts({ hourly, daily }: WeatherChartsProps) {
   const tempMax = Math.max(Math.ceil(observedMax + 2), 10);
   const dailyRain = dailySlice.map((item) => item.precipitationAmount);
   const maxRain = Math.max(...dailyRain, 1);
+  const tempDelta = hourlyTemps.length > 1 ? hourlyTemps[hourlyTemps.length - 1] - hourlyTemps[0] : 0;
+  const rainTotal = dailyRain.reduce((acc, value) => acc + value, 0);
+  const trendLabel = tempDelta > 0.3 ? 'Sube' : tempDelta < -0.3 ? 'Baja' : 'Estable';
 
   return (
     <section className="charts" aria-labelledby="charts-title">
       <div className="section-heading">
-        <h2 id="charts-title">Graficos</h2>
+        <h2 id="charts-title">Tendencias</h2>
       </div>
+      <p className="charts-intro">Lectura rapida de evolucion termica y lluvia esperada.</p>
 
       <div className="charts-grid">
         <article className="chart-card">
-          <h3>Temperatura proximas horas (°C)</h3>
+          <div className="chart-card__head">
+            <h3>Temperatura proximas 5h (°C)</h3>
+            <span className="chart-badge">
+              {trendLabel} {tempDelta >= 0 ? '+' : ''}
+              {tempDelta.toFixed(1)}°
+            </span>
+          </div>
+          <p className="chart-card__help">Linea azul: temperatura real. Naranja: sensacion termica.</p>
           <div className="chart-svg-wrap">
             <span className="chart-y-tick chart-y-tick--top">{tempMax.toFixed(0)}°C</span>
             <span className="chart-y-tick chart-y-tick--bottom">{tempMin.toFixed(0)}°C</span>
             <svg className="chart-svg" viewBox="0 0 300 140" role="img" aria-label="Grafico de temperatura por horas">
+              <line x1="0" y1="20" x2="300" y2="20" stroke="#d8e3f0" strokeWidth="1" />
+              <line x1="0" y1="70" x2="300" y2="70" stroke="#d8e3f0" strokeWidth="1" />
+              <line x1="0" y1="120" x2="300" y2="120" stroke="#d8e3f0" strokeWidth="1" />
               <polyline
                 points={buildLinePointsFromDomain(hourlyTemps, 300, 120, tempMin, tempMax)}
                 fill="none"
@@ -61,7 +76,6 @@ export function WeatherCharts({ hourly, daily }: WeatherChartsProps) {
               />
             </svg>
           </div>
-          <p className="chart-unit-caption">Unidad: grados Celsius (°C)</p>
           <div className="chart-legend">
             <span>
               <i className="chart-legend__line chart-legend__line--temp" />
@@ -73,14 +87,18 @@ export function WeatherCharts({ hourly, daily }: WeatherChartsProps) {
             </span>
           </div>
           <div className="chart-labels" style={{ gridTemplateColumns: `repeat(${hourlySlice.length}, minmax(0, 1fr))` }}>
-            {hourlySlice.map((item, index) => (
-              <span key={item.time}>{index % 2 === 0 ? formatHourLabel(item.time) : ''}</span>
+            {hourlySlice.map((item) => (
+              <span key={item.time}>{formatHourLabel(item.time)}</span>
             ))}
           </div>
         </article>
 
         <article className="chart-card">
-          <h3>Precipitacion por dias (mm)</h3>
+          <div className="chart-card__head">
+            <h3>Precipitacion por dias (mm)</h3>
+            <span className="chart-badge">{rainTotal.toFixed(1)} mm total</span>
+          </div>
+          <p className="chart-card__help">Barras mas altas = mayor lluvia esperada ese dia.</p>
           <div className="rain-bars" role="img" aria-label="Grafico de precipitacion por dias en milimetros">
             {dailySlice.map((item) => (
               <div key={item.date} className="rain-bars__item">

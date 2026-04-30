@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 
 import type { City, WeatherSnapshot } from '../domain/types';
 import { WeatherCharts } from '../features/charts/WeatherCharts';
@@ -12,6 +12,7 @@ import { getWeatherSnapshot } from '../services/weather';
 import './App.css';
 
 type AppStatus = 'loading' | 'ready' | 'error';
+type AppTab = 'resumen' | 'horas' | 'dias' | 'graficos' | 'radar';
 
 const DEFAULT_CITY: City = {
   name: 'Burgos',
@@ -20,11 +21,20 @@ const DEFAULT_CITY: City = {
   country: 'Spain'
 };
 
+const TABS: Array<{ id: AppTab; label: string }> = [
+  { id: 'resumen', label: 'Resumen' },
+  { id: 'horas', label: 'Horas' },
+  { id: 'dias', label: 'Dias' },
+  { id: 'graficos', label: 'Graficos' },
+  { id: 'radar', label: 'Radar' }
+];
+
 export default function App() {
   const [selectedCity, setSelectedCity] = useState<City>(() => getLastCity() ?? DEFAULT_CITY);
   const [status, setStatus] = useState<AppStatus>('loading');
   const [snapshot, setSnapshot] = useState<WeatherSnapshot | null>(null);
   const [refreshMinutes, setRefreshMinutes] = useState(2);
+  const [activeTab, setActiveTab] = useState<AppTab>('resumen');
   const hasLoadedOnce = useRef(false);
 
   useEffect(() => {
@@ -88,14 +98,32 @@ export default function App() {
             </div>
           </div>
         </section>
+
         {status === 'ready' && snapshot ? (
-          <>
-            <CurrentWeatherHero cityName={snapshot.city.name} current={snapshot.current} />
-            <HourlyForecast items={snapshot.hourly} />
-            <DailyForecast items={snapshot.daily} />
-            <WeatherCharts hourly={snapshot.hourly} daily={snapshot.daily} />
-            <RadarPanel city={snapshot.city} />
-          </>
+          <section className="tabs-panel" aria-label="Panel meteorologico por pestanas">
+            <div className="tabs-nav" role="tablist" aria-label="Secciones meteorologicas">
+              {TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab.id}
+                  className={`tab-chip ${activeTab === tab.id ? 'is-active' : ''}`}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="tab-content">
+              {activeTab === 'resumen' ? <CurrentWeatherHero cityName={snapshot.city.name} current={snapshot.current} /> : null}
+              {activeTab === 'horas' ? <HourlyForecast items={snapshot.hourly} /> : null}
+              {activeTab === 'dias' ? <DailyForecast items={snapshot.daily} /> : null}
+              {activeTab === 'graficos' ? <WeatherCharts hourly={snapshot.hourly} daily={snapshot.daily} /> : null}
+              {activeTab === 'radar' ? <RadarPanel city={snapshot.city} /> : null}
+            </div>
+          </section>
         ) : null}
       </div>
       {status === 'loading' ? <p className="app-feedback">Cargando tiempo...</p> : null}

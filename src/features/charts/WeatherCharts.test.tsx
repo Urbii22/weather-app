@@ -3,10 +3,12 @@ import { WeatherCharts } from './WeatherCharts';
 
 describe('WeatherCharts', () => {
   it('renders temperature and precipitation charts', () => {
+    const now = new Date();
+
     render(
       <WeatherCharts
         hourly={Array.from({ length: 6 }, (_, index) => ({
-          time: `2026-04-29T${String(index).padStart(2, '0')}:00`,
+          time: new Date(now.getTime() + index * 60 * 60 * 1000).toISOString(),
           temperature: 10 + index,
           feelsLike: 9 + index,
           precipitationChance: 20 + index,
@@ -26,7 +28,7 @@ describe('WeatherCharts', () => {
       />
     );
 
-    expect(screen.getByText(/temperatura proximas horas/i)).toBeInTheDocument();
+    expect(screen.getByText(/temperatura proximas 5h/i)).toBeInTheDocument();
     expect(screen.getByText(/precipitacion por dias/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/grafico de temperatura por horas/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/grafico de precipitacion por dias/i)).toBeInTheDocument();
